@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El viaje del tutor investigador virtual</title>
+
+  <style>
+    :root{
+      --azul:#2458e6;
+      --azul2:#163caa;
+      --morado:#6d36d8;
+      --rosa:#ec4899;
+      --verde:#10b981;
+      --amarillo:#f59e0b;
+      --rojo:#ef4444;
+      --texto:#172033;
+      --gris:#64748b;
+      --fondo:#eef8ff;
+      --card:#ffffff;
+      --suave:#f8fbff;
+      --borde:#dbe7ff;
+      --sombra:0 20px 55px rgba(15,23,42,.14);
+      --radio:28px;
+    }
+
+    body.dark{
+      --texto:#e5e7eb;
+      --gris:#cbd5e1;
+      --fondo:#0f172a;
+      --card:#111827;
+      --suave:#1f2937;
+      --borde:#334155;
+      background:linear-gradient(135deg,#020617,#111827,#1e1b4b);
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:"Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(36,88,230,.12), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(109,54,216,.13), transparent 35%),
+        linear-gradient(135deg,#eef8ff,#f8fbff,#fff7ed);
+      color:var(--texto);
+      line-height:1.7;
+      transition:.35s;
+    }
+
+    .progress-container{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:rgba(219,234,254,.8);
+      z-index:3000;
+    }
+
+    .progress-bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--azul),var(--morado),var(--rosa));
+      transition:.2s;
+    }
+
+    header{
+      min-height:72vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:55px 7%;
+      background:
+        linear-gradient(120deg,rgba(18,55,166,.82),rgba(109,54,216,.70)),
+        url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80");
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      color:white;
+    }
+
+    .hero{
+      max-width:980px;
+      background:rgba(15,23,42,.46);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:36px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 25px 70px rgba(0,0,0,.32);
+      backdrop-filter:blur(10px);
+      animation:entrada .9s ease;
+    }
+
+    @keyframes entrada{
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .tag{
+      display:inline-block;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.28);
+      font-weight:800;
+      padding:8px 16px;
+      border-radius:999px;
+      margin-bottom:18px;
+      letter-spacing:.4px;
+    }
+
+    .hero h1{
+      font-size:clamp(2.3rem,4.7vw,4.1rem);
+      line-height:1.08;
+      text-transform:uppercase;
+      letter-spacing:1.2px;
+      margin-bottom:16px;
+    }
+
+    .hero h2{
+      font-size:clamp(1.05rem,2vw,1.42rem);
+      font-weight:500;
+      color:#dbeafe;
+      margin-bottom:22px;
+    }
+
+    .hero p{
+      font-size:1.06rem;
+      max-width:850px;
+      margin:auto;
+    }
+
+    .icons{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin:24px 0;
+      font-size:2rem;
+    }
+
+    .icons span{
+      width:52px;
+      height:52px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.15);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.18);
+      transition:.25s;
+    }
+
+    .icons span:hover{
+      transform:translateY(-7px) rotate(-4deg);
+      background:rgba(255,255,255,.25);
+    }
+
+    .quote{
+      background:rgba(255,255,255,.16);
+      border-left:6px solid #facc15;
+      border-radius:18px;
+      padding:16px 20px;
+      font-weight:800;
+      margin-top:18px;
+    }
+
+    .tools-bar{
+      position:sticky;
+      top:6px;
+      z-index:2000;
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(15px);
+      padding:12px 4%;
+      box-shadow:0 8px 22px rgba(15,23,42,.10);
+      flex-wrap:wrap;
+    }
+
+    body.dark .tools-bar{
+      background:rgba(17,24,39,.94);
+    }
+
+    nav{
+      display:flex;
+      gap:6px;
+      overflow-x:auto;
+      white-space:nowrap;
+      flex:1;
+      padding-bottom:2px;
+    }
+
+    nav a{
+      color:var(--azul);
+      text-decoration:none;
+      font-weight:800;
+      font-size:.92rem;
+      padding:8px 12px;
+      border-radius:999px;
+      transition:.25s;
+    }
+
+    body.dark nav a{
+      color:#bfdbfe;
+    }
+
+    nav a:hover, nav a.active{
+      background:#dbeafe;
+      transform:translateY(-2px);
+    }
+
+    body.dark nav a:hover,
+    body.dark nav a.active{
+      background:#1e3a8a;
+    }
+
+    .toolbar-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .search{
+      border:2px solid var(--borde);
+      border-radius:999px;
+      padding:10px 14px;
+      min-width:220px;
+      outline:none;
+      background:white;
+      color:#172033;
+      font-weight:600;
+    }
+
+    body.dark .search{
+      background:#0f172a;
+      color:#e5e7eb;
+    }
+
+    .btn{
+      border:none;
+      background:var(--azul);
+      color:white;
+      font-weight:800;
+      padding:10px 15px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.25s;
+      box-shadow:0 8px 18px rgba(36,88,230,.18);
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      background:var(--azul2);
+    }
+
+    .btn.light{
+      background:#e2e8f0;
+      color:#172033;
+      box-shadow:none;
+    }
+
+    section{
+      padding:45px 7%;
+    }
+
+    .pagina{
+      max-width:1160px;
+      margin:0 auto 38px;
+      background:var(--card);
+      border:1px solid var(--borde);
+      border-radius:var(--radio);
+      padding:36px;
+      box-shadow:var(--sombra);
+      position:relative;
+      overflow:hidden;
+      scroll-margin-top:115px;
+      opacity:0;
+      transform:translateY(32px);
+      transition:.75s ease;
+    }
+
+    .pagina.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .pagina::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:8px;
+      background:linear-gradient(90deg,var(--azul),var(--morado),var(--rosa));
+    }
+
+    .head{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .num{
+      width:58px;
+      height:58px;
+      flex:0 0 auto;
+      border-radius:19px;
+      background:linear-gradient(135deg,var(--azul),var(--morado));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:900;
+      font-size:1.25rem;
+      box-shadow:0 12px 26px rgba(36,88,230,.25);
+    }
+
+    h2{
+      color:var(--azul2);
+      font-size:clamp(1.7rem,3vw,2.35rem);
+      line-height:1.15;
+    }
+
+    body.dark h2{
+      color:#bfdbfe;
+    }
+
+    h3{
+      color:var(--morado);
+      font-size:1.27rem;
+      margin:22px 0 10px;
+    }
+
+    body.dark h3{
+      color:#c4b5fd;
+    }
+
+    p{
+      font-size:1.04rem;
+      margin-bottom:12px;
+    }
+
+    ul,ol{
+      margin:10px 0 18px 24px;
+    }
+
+    li{
+      margin-bottom:8px;
+      font-size:1.04rem;
+    }
+
+    .img{
+      width:100%;
+      height:310px;
+      object-fit:cover;
+      border-radius:23px;
+      margin:20px 0;
+      box-shadow:0 14px 30px rgba(15,23,42,.18);
+      transition:.45s;
+    }
+
+    .img:hover{
+      transform:scale(1.015);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .card{
+      background:var(--suave);
+      border:1px solid var(--borde);
+      border-left:8px solid var(--azul);
+      border-radius:22px;
+      padding:21px;
+      box-shadow:0 9px 20px rgba(15,23,42,.07);
+      transition:.25s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 16px 30px rgba(15,23,42,.12);
+    }
+
+    .card h3{
+      margin-top:0;
+    }
+
+    .morado{border-left-color:var(--morado);background:#faf7ff}
+    .verde{border-left-color:var(--verde);background:#f0fdf8}
+    .amarillo{border-left-color:var(--amarillo);background:#fffbeb}
+
+    body.dark .morado,
+    body.dark .verde,
+    body.dark .amarillo{
+      background:var(--suave);
+    }
+
+    .frase{
+      background:linear-gradient(135deg,#eaf4ff,#f4ecff);
+      color:#17327d;
+      border:1px solid #c8d7ff;
+      border-radius:22px;
+      padding:20px;
+      text-align:center;
+      font-weight:900;
+      margin:22px 0;
+      font-size:1.08rem;
+    }
+
+    body.dark .frase{
+      background:#1f2937;
+      color:#bfdbfe;
+      border-color:#334155;
+    }
+
+    .tip{
+      background:#fff4cf;
+      border-left:8px solid var(--amarillo);
+      border-radius:20px;
+      padding:18px;
+      font-weight:800;
+      margin:20px 0;
+    }
+
+    body.dark .tip{
+      background:#292524;
+    }
+
+    .timeline{
+      position:relative;
+      margin:28px 0;
+      padding-left:28px;
+    }
+
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:10px;
+      top:8px;
+      bottom:8px;
+      width:4px;
+      border-radius:999px;
+      background:linear-gradient(var(--azul),var(--morado),var(--rosa));
+    }
+
+    .time-item{
+      position:relative;
+      margin:0 0 18px;
+      padding:18px;
+      border-radius:20px;
+      background:var(--suave);
+      border:1px solid var(--borde);
+      box-shadow:0 8px 18px rgba(15,23,42,.07);
+    }
+
+    .time-item::before{
+      content:attr(data-step);
+      position:absolute;
+      left:-38px;
+      top:18px;
+      width:26px;
+      height:26px;
+      border-radius:50%;
+      background:var(--azul);
+      color:white;
+      font-weight:900;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:.85rem;
+    }
+
+    .ruta{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .estacion{
+      background:linear-gradient(135deg,#e8f1ff,#f3e8ff);
+      border:2px dashed #8b5cf6;
+      border-radius:24px;
+      padding:22px;
+      text-align:center;
+      transition:.25s;
+    }
+
+    body.dark .estacion{
+      background:var(--suave);
+    }
+
+    .estacion:hover{
+      transform:translateY(-6px);
+      box-shadow:0 14px 30px rgba(109,54,216,.16);
+    }
+
+    .estacion span{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--azul),var(--morado));
+      color:white;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .accordion{
+      display:grid;
+      gap:13px;
+      margin-top:20px;
+    }
+
+    .acc-item{
+      border:1px solid var(--borde);
+      border-radius:20px;
+      overflow:hidden;
+      background:var(--suave);
+    }
+
+    .acc-btn{
+      width:100%;
+      border:none;
+      padding:16px 18px;
+      background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+      color:var(--azul2);
+      font-weight:900;
+      text-align:left;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    body.dark .acc-btn{
+      background:#1e293b;
+      color:#bfdbfe;
+    }
+
+    .acc-content{
+      display:none;
+      padding:18px;
+      border-top:1px solid var(--borde);
+    }
+
+    .acc-item.open .acc-content{
+      display:block;
+      animation:openAcc .25s ease;
+    }
+
+    @keyframes openAcc{
+      from{opacity:0; transform:translateY(-8px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin:22px 0;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 10px 22px rgba(15,23,42,.08);
+    }
+
+    th{
+      background:linear-gradient(135deg,var(--azul),var(--morado));
+      color:white;
+      padding:14px;
+      text-align:left;
+    }
+
+    td{
+      background:var(--suave);
+      border-bottom:1px solid var(--borde);
+      padding:14px;
+      vertical-align:top;
+    }
+
+    tr:nth-child(even) td{
+      background:#eef6ff;
+    }
+
+    body.dark tr:nth-child(even) td{
+      background:#172033;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin:24px 0;
+    }
+
+    .stat{
+      background:var(--suave);
+      border:1px solid var(--borde);
+      border-radius:22px;
+      padding:20px;
+    }
+
+    .stat strong{
+      font-size:2rem;
+      color:var(--azul);
+    }
+
+    .bar{
+      height:12px;
+      background:#dbeafe;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+
+    .fill{
+      height:100%;
+      width:0;
+      background:linear-gradient(90deg,var(--azul),var(--morado));
+      transition:1.8s ease;
+      border-radius:999px;
+    }
+
+    .qr-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .qr{
+      background:var(--suave);
+      border:2px solid #cad7ff;
+      border-radius:22px;
+      padding:18px;
+      text-align:center;
+      box-shadow:0 9px 20px rgba(15,23,42,.07);
+      transition:.25s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .qr::before{
+      content:"QR";
+      position:absolute;
+      top:10px;
+      right:12px;
+      background:linear-gradient(135deg,var(--azul),var(--morado));
+      color:white;
+      font-size:.72rem;
+      font-weight:900;
+      padding:3px 8px;
+      border-radius:999px;
+    }
+
+    .qr:hover{
+      transform:translateY(-5px);
+      box-shadow:0 16px 30px rgba(15,23,42,.12);
+    }
+
+    .qr img{
+      width:132px;
+      height:132px;
+      display:block;
+      margin:12px auto;
+      border-radius:10px;
+      background:white;
+      padding:5px;
+    }
+
+    .qr a{
+      display:inline-block;
+      color:white;
+      background:var(--azul);
+      padding:8px 13px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:900;
+      margin-top:6px;
+    }
+
+    .botones{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:18px 0;
+    }
+
+    .respuesta{
+      display:none;
+      background:#ecfdf5;
+      border-left:8px solid var(--verde);
+      border-radius:20px;
+      padding:20px;
+      margin-top:15px;
+    }
+
+    body.dark .respuesta{
+      background:#052e2b;
+    }
+
+    .insignias{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .insignia{
+      background:linear-gradient(135deg,var(--morado),var(--rosa));
+      color:white;
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:900;
+      box-shadow:0 10px 18px rgba(109,54,216,.20);
+      transition:.25s;
+    }
+
+    .insignia:hover{
+      transform:rotate(-2deg) translateY(-4px);
+    }
+
+    .hidden-search{
+      display:none !important;
+    }
+
+    #topBtn{
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:2500;
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--azul),var(--morado));
+      color:white;
+      border:none;
+      font-size:1.3rem;
+      cursor:pointer;
+      box-shadow:0 16px 32px rgba(15,23,42,.25);
+      display:none;
+    }
+
+    mark{
+      background:#fde68a;
+      border-radius:5px;
+      padding:1px 4px;
+    }
+
+    footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:34px 20px;
+      font-weight:700;
+    }
+
+    @media(max-width:900px){
+      .tools-bar{
+        align-items:flex-start;
+      }
+
+      .toolbar-actions{
+        width:100%;
+      }
+
+      .search{
+        flex:1;
+        min-width:180px;
+      }
+    }
+
+    @media(max-width:760px){
+      header{
+        min-height:62vh;
+        padding:35px 4%;
+        background-attachment:scroll;
+      }
+
+      .hero{
+        padding:26px;
+        border-radius:26px;
+      }
+
+      section{
+        padding:34px 4%;
+      }
+
+      .pagina{
+        padding:23px;
+      }
+
+      .img{
+        height:220px;
+      }
+
+      nav{
+        width:100%;
+      }
+
+      .tools-bar{
+        top:6px;
+      }
+
+      .search{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header id="inicio">
+  <div class="hero">
+    <div class="tag">Cartilla interactiva profesional</div>
+    <h1>El viaje del tutor investigador virtual</h1>
+    <h2>Folleto amigable sobre herramientas digitales para la enseñanza y asesoría de la investigación científica online</h2>
+    <p>En la educación virtual, el tutor investigador cumple un rol clave: guía, orienta, retroalimenta y acompaña al estudiante en el desarrollo de sus competencias investigativas. Este folleto presenta técnicas, medios, herramientas digitales, IA y formas de evaluación aplicables a la investigación científica online.</p>
+    <div class="quote">“Investigar en entornos virtuales requiere tecnología, criterio pedagógico, ética y acompañamiento humano.”</div>
+  </div>
+</header>
+
+<div class="tools-bar">
+  <nav id="menu">
+    <a href="#inicio">Portada</a>
+    <a href="#ruta">Ruta</a>
+    <a href="#elearning">E-learning</a>
+    <a href="#competencias">Competencias</a>
+    <a href="#tecnicas">Técnicas</a>
+    <a href="#medios">Medios</a>
+    <a href="#ia">IA</a>
+    <a href="#etica">Ética</a>
+    <a href="#retro">Retroalimentación</a>
+    <a href="#cuantitativa">Cuantitativa</a>
+    <a href="#cualitativa">Cualitativa</a>
+    <a href="#reto">Reto</a>
+    <a href="#gamificacion">Gamificación</a>
+    <a href="#cierre">Cierre</a>
+  </nav>
+  <div class="toolbar-actions">
+    <input class="search" id="searchInput" type="text" placeholder="Buscar en la cartilla...">
+    <button class="btn" onclick="toggleDark()">🌙 Modo</button>
+    <button class="btn light" onclick="clearSearch()">Limpiar</button>
+  </div>
+</div>
+
+<section id="ruta" class="pagina">
+  <div class="head"><div class="num"></div><h2>Ruta del aprendizaje</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=80" alt="Aprendizaje colaborativo académico">
+  <p>Este folleto se organiza como un viaje formativo. Cada estación representa una competencia clave del tutor investigador virtual para orientar procesos de investigación científica online.</p>
+
+  <div class="timeline">
+    <div class="time-item" data-step="1"><h3>E-learning y enseñanza virtual</h3><p>Comprender la educación online como espacio de aprendizaje flexible, interactivo y autónomo.</p></div>
+    <div class="time-item" data-step="2"><h3>Competencias del tutor investigador</h3><p>Identificar las capacidades pedagógicas, tecnológicas, comunicativas y éticas del tutor virtual.</p></div>
+    <div class="time-item" data-step="3"><h3>Técnicas didácticas virtuales</h3><p>Aplicar estrategias activas para enseñar investigación en entornos digitales.</p></div>
+    <div class="time-item" data-step="4"><h3>Medios didácticos digitales</h3><p>Utilizar recursos visuales, audiovisuales e interactivos para fortalecer la comprensión.</p></div>
+    <div class="time-item" data-step="5"><h3>Herramientas IA para investigación</h3><p>Emplear IA de manera crítica, ética y académicamente responsable.</p></div>
+    <div class="time-item" data-step="6"><h3>Retroalimentación virtual</h3><p>Brindar orientación clara, oportuna y formativa durante el proceso investigativo.</p></div>
+    <div class="time-item" data-step="7"><h3>Evaluación cuantitativa digital</h3><p>Aplicar cuestionarios, pruebas y listas de cotejo para medir aprendizajes.</p></div>
+    <div class="time-item" data-step="8"><h3>Evaluación cualitativa digital</h3><p>Utilizar rúbricas, escalas, foros y portafolios para valorar procesos y productos.</p></div>
+  </div>
+</section>
+
+<section id="elearning" class="pagina">
+  <div class="head"><div class="num"></div><h2>1. Enseñanza e-learning</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80" alt="Entorno académico virtual">
+  <div class="accordion">
+    <div class="acc-item open">
+      <button class="acc-btn" onclick="toggleAcc(this)">Definición breve <span>+</span></button>
+      <div class="acc-content"><p>La enseñanza e-learning es una modalidad educativa mediada por tecnologías digitales que permite desarrollar aprendizajes en espacios virtuales, de manera sincrónica o asincrónica. En la investigación científica online, facilita el acceso a recursos, asesorías, foros, bibliotecas digitales y actividades colaborativas.</p></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">Ideas clave <span>+</span></button>
+      <div class="acc-content"><ul><li>Permite aprender desde cualquier lugar.</li><li>Favorece la autonomía del estudiante.</li><li>Facilita el acompañamiento del tutor.</li><li>Integra recursos multimedia.</li><li>Promueve la interacción mediante plataformas virtuales.</li></ul></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">Aplicación en investigación científica virtual <span>+</span></button>
+      <div class="acc-content"><p>En un curso de investigación, el e-learning permite que los estudiantes revisen materiales metodológicos, participen en foros, reciban retroalimentación en línea, consulten bases de datos académicas y presenten avances de su proyecto en plataformas digitales.</p></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">Ejemplo práctico <span>+</span></button>
+      <div class="acc-content"><p>Un docente crea un aula virtual en Google Classroom o Moodle donde coloca videos sobre formulación del problema, lecturas sobre metodología, foros de discusión y tareas para entregar avances del proyecto de investigación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias" class="pagina">
+  <div class="head"><div class="num"></div><h2>2. Competencias del tutor investigador virtual</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80" alt="Asesoría académica profesional">
+  <p>El tutor investigador virtual no solo domina la metodología de la investigación. También debe saber acompañar, comunicar, retroalimentar y utilizar herramientas digitales de manera ética y pedagógica.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Competencia pedagógica</h3><p>Planifica actividades, orienta el aprendizaje y selecciona estrategias adecuadas para enseñar investigación científica en entornos virtuales.</p><p><b>Ejemplo:</b> diseña una actividad para que los estudiantes formulen problemas de investigación a partir de una situación real.</p></div>
+    <div class="card morado"><h3>2. Competencia metodológica</h3><p>Domina los elementos del proceso investigativo: problema, objetivos, hipótesis, variables, metodología, instrumentos, análisis de datos y referencias.</p><p><b>Ejemplo:</b> ayuda al estudiante a diferenciar entre enfoque cuantitativo, cualitativo y mixto.</p></div>
+    <div class="card verde"><h3>3. Competencia tecnológica</h3><p>Utiliza plataformas, aplicaciones, recursos digitales e IA para facilitar el aprendizaje y la asesoría.</p><p><b>Ejemplo:</b> emplea Google Drive para revisar avances y Zotero para organizar referencias.</p></div>
+    <div class="card amarillo"><h3>4. Competencia comunicativa</h3><p>Explica con claridad, escucha activamente y genera confianza en el estudiante.</p><p><b>Ejemplo:</b> brinda comentarios claros y respetuosos sobre el avance del marco teórico.</p></div>
+    <div class="card"><h3>5. Competencia ética</h3><p>Promueve la originalidad académica, el uso responsable de IA, la citación correcta y el respeto por la propiedad intelectual.</p><p><b>Ejemplo:</b> orienta al estudiante para usar ChatGPT como apoyo, pero no como sustituto de su pensamiento crítico.</p></div>
+    <div class="card morado"><h3>6. Competencia evaluativa</h3><p>Diseña instrumentos digitales para valorar productos académicos y procesos de investigación.</p><p><b>Ejemplo:</b> usa una rúbrica en Google Forms para evaluar el planteamiento del problema.</p></div>
+  </div>
+  <div class="frase">“El buen tutor virtual no reemplaza al estudiante: lo guía para que aprenda a investigar con autonomía.”</div>
+</section>
+
+<section id="tecnicas" class="pagina">
+  <div class="head"><div class="num"></div><h2>3. Técnicas didácticas virtuales</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80" alt="Trabajo académico digital">
+  <h3>Definición</h3>
+  <p>Las técnicas didácticas virtuales son estrategias que permiten organizar la enseñanza y promover la participación activa del estudiante en entornos online.</p>
+  <div class="accordion">
+    <div class="acc-item open"><button class="acc-btn" onclick="toggleAcc(this)">Aprendizaje basado en problemas <span>+</span></button><div class="acc-content"><p>El estudiante analiza una situación problemática y propone una pregunta de investigación.</p><p><b>Ejemplo:</b> se presenta el caso de baja participación en clases virtuales y los estudiantes formulan posibles problemas de investigación.</p></div></div>
+    <div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)">Estudio de casos <span>+</span></button><div class="acc-content"><p>Se analiza una experiencia real o simulada para tomar decisiones metodológicas.</p><p><b>Ejemplo:</b> revisar un proyecto de tesis con errores en objetivos y variables para corregirlo en equipo.</p></div></div>
+    <div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)">Aula invertida <span>+</span></button><div class="acc-content"><p>El estudiante revisa videos o lecturas antes de la sesión y en clase virtual aplica lo aprendido.</p><p><b>Ejemplo:</b> antes de la clase, observa un video sobre hipótesis; durante la sesión, formula hipótesis para su proyecto.</p></div></div>
+    <div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)">Trabajo colaborativo <span>+</span></button><div class="acc-content"><p>Los estudiantes construyen productos académicos en equipo usando herramientas digitales.</p><p><b>Ejemplo:</b> elaboran una matriz de consistencia en Google Docs.</p></div></div>
+    <div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)">Debate virtual <span>+</span></button><div class="acc-content"><p>Los estudiantes argumentan sobre enfoques, métodos o técnicas de investigación.</p><p><b>Ejemplo:</b> debate: ¿es mejor usar encuesta o entrevista para estudiar la satisfacción estudiantil?</p></div></div>
+    <div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)">Aprendizaje por proyectos <span>+</span></button><div class="acc-content"><p>El estudiante desarrolla progresivamente un producto investigativo.</p><p><b>Ejemplo:</b> al final del curso presenta un proyecto de investigación completo.</p></div></div>
+  </div>
+  <div class="tip">Para enseñar investigación no basta explicar teoría: hay que hacer que el estudiante practique, revise, corrija y mejore.</div>
+</section>
+
+<section id="medios" class="pagina">
+  <div class="head"><div class="num"></div><h2>4. Medios didácticos digitales</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80" alt="Herramientas digitales académicas">
+  <h3>Definición</h3>
+  <p>Los medios didácticos digitales son recursos tecnológicos que facilitan la presentación, comprensión, interacción y aplicación de los contenidos de investigación científica.</p>
+  <div class="grid">
+    <div class="card"><h3>Videos educativos</h3><p>Explican conceptos metodológicos de manera visual y breve.</p><p><b>Uso:</b> video sobre cómo formular objetivos de investigación.</p></div>
+    <div class="card morado"><h3>Infografías</h3><p>Resumen información compleja en esquemas visuales.</p><p><b>Uso:</b> infografía sobre tipos de investigación.</p></div>
+    <div class="card verde"><h3>Presentaciones interactivas</h3><p>Permiten navegar por contenidos, responder preguntas y acceder a enlaces.</p><p><b>Uso:</b> presentación en Genially sobre estructura del proyecto de tesis.</p></div>
+    <div class="card amarillo"><h3>Podcasts o audios breves</h3><p>Refuerzan ideas clave mediante explicaciones orales.</p><p><b>Uso:</b> audio del docente explicando errores frecuentes en el marco teórico.</p></div>
+    <div class="card"><h3>Pizarras digitales</h3><p>Facilitan lluvia de ideas, esquemas y construcción colaborativa.</p><p><b>Uso:</b> Jamboard, Miro o Canva Whiteboard para organizar variables.</p></div>
+    <div class="card morado"><h3>Repositorios académicos</h3><p>Permiten acceder a artículos, tesis y fuentes confiables.</p><p><b>Uso:</b> Google Scholar, Scielo, Redalyc, Dialnet, repositorios universitarios.</p></div>
+  </div>
+  <table>
+    <tr><th>Medio digital</th><th>Uso en investigación</th></tr>
+    <tr><td>Video</td><td>Explicar conceptos</td></tr>
+    <tr><td>Infografía</td><td>Resumir procesos</td></tr>
+    <tr><td>Pizarra digital</td><td>Organizar ideas</td></tr>
+    <tr><td>Repositorio</td><td>Buscar fuentes</td></tr>
+    <tr><td>Presentación interactiva</td><td>Exponer avances</td></tr>
+  </table>
+</section>
+
+<section id="ia" class="pagina">
+  <div class="head"><div class="num"></div><h2>5. Herramientas IA para investigación</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80" alt="Inteligencia artificial académica">
+  <p>La inteligencia artificial puede apoyar diversas fases de la investigación científica, siempre que se utilice con criterio académico, verificación de fuentes y respeto por la ética investigativa.</p>
+  <div class="grid">
+    <div class="card"><h3>ChatGPT</h3><p>Ayuda a generar ideas, mejorar redacción, organizar esquemas, elaborar preguntas y revisar coherencia de textos.</p><p><b>Uso responsable:</b> no copiar respuestas sin verificar. Usar como apoyo para pensar, ordenar y mejorar.</p></div>
+    <div class="card morado"><h3>Perplexity</h3><p>Permite buscar información con fuentes referenciadas.</p><p><b>Uso:</b> explorar antecedentes recientes sobre un tema de investigación.</p></div>
+    <div class="card verde"><h3>Elicit</h3><p>Apoya la búsqueda de literatura científica y la identificación de estudios relevantes.</p><p><b>Uso:</b> encontrar artículos relacionados con variables de investigación.</p></div>
+    <div class="card amarillo"><h3>Scite</h3><p>Ayuda a revisar cómo han sido citados los artículos científicos.</p><p><b>Uso:</b> verificar si una fuente ha sido respaldada o discutida por otros estudios.</p></div>
+    <div class="card"><h3>Connected Papers</h3><p>Permite visualizar redes de artículos relacionados.</p><p><b>Uso:</b> construir un mapa de antecedentes para el marco teórico.</p></div>
+    <div class="card morado"><h3>Zotero</h3><p>Gestor bibliográfico para organizar fuentes y generar referencias.</p><p><b>Uso:</b> guardar artículos, citar en Word y elaborar referencias en APA 7.</p></div>
+    <div class="card verde"><h3>Google Scholar</h3><p>Motor de búsqueda académico para encontrar artículos, libros y tesis.</p><p><b>Uso:</b> buscar investigaciones recientes sobre una variable.</p></div>
+  </div>
+  <div class="tip">Advertencia ética: La IA no reemplaza el pensamiento crítico del investigador. Toda información debe verificarse en fuentes académicas confiables.</div>
+
+  <h3>Recursos académicos para búsqueda e investigación</h3>
+  <div class="qr-grid">
+    <div class="qr"><h3>Google Scholar</h3><p>Explora artículos científicos y antecedentes académicos.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://scholar.google.com/" alt="QR Google Scholar"><a href="https://scholar.google.com/" target="_blank">Abrir enlace</a></div>
+    <div class="qr"><h3>Elicit</h3><p>Busca literatura científica con apoyo de IA.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://elicit.com/" alt="QR Elicit"><a href="https://elicit.com/" target="_blank">Abrir enlace</a></div>
+    <div class="qr"><h3>Connected Papers</h3><p>Visualiza redes de artículos relacionados.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://www.connectedpapers.com/" alt="QR Connected Papers"><a href="https://www.connectedpapers.com/" target="_blank">Abrir enlace</a></div>
+  </div>
+</section>
+
+<section id="etica" class="pagina">
+  <div class="head"><div class="num"></div><h2>Uso ético de la IA en la investigación científica</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1600&q=80" alt="Ética académica y tecnología">
+  <p>El uso de IA en investigación debe ser transparente, responsable y crítico. El estudiante puede apoyarse en herramientas digitales para organizar ideas, mejorar redacción o explorar fuentes; sin embargo, debe evitar el plagio, la invención de citas y la dependencia tecnológica.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Verificar la información</h3><p>No toda respuesta generada por IA es correcta. Se debe contrastar con artículos, libros, normas y bases académicas.</p></div>
+    <div class="card morado"><h3>2. Citar correctamente</h3><p>Las ideas tomadas de autores deben citarse según normas académicas, como APA 7.</p></div>
+    <div class="card verde"><h3>3. Evitar el plagio</h3><p>La IA no debe usarse para presentar como propio un trabajo que no ha sido elaborado críticamente por el estudiante.</p></div>
+    <div class="card amarillo"><h3>4. Declarar el uso de IA cuando corresponda</h3><p>Si la institución lo exige, se debe mencionar cómo se utilizó la herramienta.</p></div>
+    <div class="card"><h3>5. Mantener la autoría académica</h3><p>El estudiante debe analizar, decidir, interpretar y redactar con responsabilidad.</p></div>
+  </div>
+  <table>
+    <tr><th>Uso adecuado</th><th>Uso inadecuado</th></tr>
+    <tr><td>Generar ideas iniciales</td><td>Copiar todo el texto</td></tr>
+    <tr><td>Mejorar redacción</td><td>Inventar citas</td></tr>
+    <tr><td>Organizar esquemas</td><td>Presentar IA como autor</td></tr>
+    <tr><td>Buscar orientación</td><td>No verificar fuentes</td></tr>
+    <tr><td>Revisar coherencia</td><td>Sustituir el análisis personal</td></tr>
+  </table>
+  <h3>Gestión de referencias bibliográficas</h3>
+  <div class="qr-grid">
+    <div class="qr"><h3>Zotero</h3><p>Organiza tus referencias y citas académicas.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://www.zotero.org/" alt="QR Zotero"><a href="https://www.zotero.org/" target="_blank">Abrir enlace</a></div>
+  </div>
+
+  <div class="frase">“La IA puede acelerar el proceso, pero la calidad depende del criterio del investigador.”</div>
+</section>
+
+<section id="retro" class="pagina">
+  <div class="head"><div class="num"></div><h2>6. Retroalimentación en entornos virtuales</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=80" alt="Retroalimentación académica virtual">
+  <p>La retroalimentación virtual es el proceso mediante el cual el tutor orienta al estudiante sobre sus avances, errores y oportunidades de mejora usando medios digitales.</p>
+  <div class="grid">
+    <div class="card"><h3>Clara</h3><p>Debe señalar con precisión qué debe mejorar.</p><p><b>Ejemplo:</b> “El objetivo general debe iniciar con un verbo en infinitivo y relacionarse directamente con el problema de investigación.”</p></div>
+    <div class="card morado"><h3>Oportuna</h3><p>Debe brindarse a tiempo para que el estudiante pueda corregir.</p><p><b>Ejemplo:</b> revisar el avance antes de la entrega final.</p></div>
+    <div class="card verde"><h3>Formativa</h3><p>Debe ayudar a mejorar, no solo calificar.</p><p><b>Ejemplo:</b> indicar fortalezas, dificultades y sugerencias.</p></div>
+    <div class="card amarillo"><h3>Personalizada</h3><p>Debe responder al avance real de cada estudiante.</p><p><b>Ejemplo:</b> comentar directamente en el documento del estudiante.</p></div>
+    <div class="card"><h3>Motivadora</h3><p>Debe reconocer logros y orientar con respeto.</p><p><b>Ejemplo:</b> “Tu tema es pertinente; ahora necesitas delimitar mejor la población.”</p></div>
+  </div>
+  <h3>Herramientas para retroalimentar</h3>
+  <ul>
+    <li>Comentarios en Google Docs.</li>
+    <li>Rúbricas en Classroom.</li>
+    <li>Audios breves por WhatsApp o aula virtual.</li>
+    <li>Videollamadas de asesoría.</li>
+    <li>Foros de consulta.</li>
+    <li>Grabaciones de pantalla.</li>
+    <li>Formularios con comentarios personalizados.</li>
+  </ul>
+  <div class="card verde">
+    <h3>Modelo de retroalimentación</h3>
+    <p><b>Fortaleza:</b> Tu tema es relevante.</p>
+    <p><b>Aspecto por mejorar:</b> Falta delimitar la población y el contexto.</p>
+    <p><b>Sugerencia:</b> Precisa lugar, participantes y periodo de estudio.</p>
+    <p><b>Próximo paso:</b> Reformula el problema en una pregunta clara.</p>
+  </div>
+</section>
+
+<section id="cuantitativa" class="pagina">
+  <div class="head"><div class="num"></div><h2>7. Evaluación cuantitativa digital</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80" alt="Evaluación digital cuantitativa">
+  <p>La evaluación cuantitativa digital permite medir aprendizajes mediante instrumentos estructurados que generan puntajes, porcentajes o resultados numéricos.</p>
+  <div class="stats">
+    <div class="stat"><strong class="counter" data-target="100">0</strong><p>Medición de criterios</p><div class="bar"><div class="fill" data-width="100"></div></div></div>
+    <div class="stat"><strong class="counter" data-target="80">0</strong><p>Uso de formularios</p><div class="bar"><div class="fill" data-width="80"></div></div></div>
+    <div class="stat"><strong class="counter" data-target="90">0</strong><p>Seguimiento del aprendizaje</p><div class="bar"><div class="fill" data-width="90"></div></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Cuestionarios online</h3><p>Permiten evaluar conocimientos mediante preguntas cerradas.</p><p><b>Ejemplo:</b> cuestionario en Google Forms sobre tipos de investigación.</p></div>
+    <div class="card morado"><h3>Pruebas objetivas</h3><p>Incluyen preguntas de opción múltiple, verdadero/falso, relación de columnas o respuestas breves.</p><p><b>Ejemplo:</b> prueba sobre enfoque cuantitativo, cualitativo y mixto.</p></div>
+    <div class="card verde"><h3>Listas de cotejo</h3><p>Permiten verificar si un producto cumple o no con determinados criterios.</p><p><b>Ejemplo:</b> lista de cotejo para revisar si el problema de investigación tiene variable, población y contexto.</p></div>
+    <div class="card amarillo"><h3>Formularios con puntuación</h3><p>Permiten recoger datos y calificarlos automáticamente.</p><p><b>Ejemplo:</b> Microsoft Forms con calificación automática sobre normas APA.</p></div>
+  </div>
+  <h3>Ejemplo de lista de cotejo</h3>
+  <p><b>Producto evaluado:</b> Planteamiento del problema de investigación.</p>
+  <table>
+    <tr><th>Criterio</th><th>Sí</th><th>No</th></tr>
+    <tr><td>Presenta el tema de investigación</td><td>☐</td><td>☐</td></tr>
+    <tr><td>Delimita la población</td><td>☐</td><td>☐</td></tr>
+    <tr><td>Delimita el contexto</td><td>☐</td><td>☐</td></tr>
+    <tr><td>Formula una pregunta clara</td><td>☐</td><td>☐</td></tr>
+    <tr><td>Relaciona el problema con los objetivos</td><td>☐</td><td>☐</td></tr>
+  </table>
+  <p>El tutor puede usar cuestionarios y listas de cotejo para verificar si los estudiantes comprenden conceptos metodológicos y cumplen los criterios básicos de sus productos académicos.</p>
+</section>
+
+<section id="cualitativa" class="pagina">
+  <div class="head"><div class="num"></div><h2>8. Evaluación cualitativa digital</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80" alt="Evaluación cualitativa académica">
+  <p>La evaluación cualitativa digital permite valorar procesos, desempeños, reflexiones y productos académicos mediante criterios descriptivos.</p>
+  <div class="grid">
+    <div class="card"><h3>Rúbricas digitales</h3><p>Permiten evaluar niveles de desempeño.</p><p><b>Ejemplo:</b> rúbrica para evaluar el marco teórico de un proyecto.</p></div>
+    <div class="card morado"><h3>Escalas de estimación</h3><p>Valoran el grado de logro de una competencia.</p><p><b>Ejemplo:</b> escala para valorar la participación en asesoría virtual.</p></div>
+    <div class="card verde"><h3>Foros reflexivos</h3><p>Permiten analizar ideas, argumentar y construir conocimiento.</p><p><b>Ejemplo:</b> foro sobre ventajas y límites del uso de IA en investigación.</p></div>
+    <div class="card amarillo"><h3>Portafolios digitales</h3><p>Recogen evidencias progresivas del aprendizaje.</p><p><b>Ejemplo:</b> carpeta en Google Drive con avances del proyecto de investigación.</p></div>
+    <div class="card"><h3>Formularios abiertos</h3><p>Permiten recoger opiniones, reflexiones y autoevaluaciones.</p><p><b>Ejemplo:</b> formulario donde el estudiante explica qué aprendió y qué dificultades tuvo.</p></div>
+  </div>
+  <h3>Ejemplo de rúbrica breve</h3>
+  <p><b>Producto evaluado:</b> Avance del marco teórico.</p>
+  <table>
+    <tr><th>Criterio</th><th>Logro destacado</th><th>Logro esperado</th><th>En proceso</th></tr>
+    <tr><td>Organización</td><td>Presenta estructura clara y coherente</td><td>Presenta estructura adecuada</td><td>Presenta desorden</td></tr>
+    <tr><td>Fuentes</td><td>Usa fuentes académicas actualizadas</td><td>Usa algunas fuentes pertinentes</td><td>Usa pocas fuentes</td></tr>
+    <tr><td>Análisis</td><td>Compara y explica autores</td><td>Describe autores</td><td>Copia información</td></tr>
+    <tr><td>Citación</td><td>Aplica APA correctamente</td><td>Presenta algunos errores</td><td>No aplica APA</td></tr>
+  </table>
+  <div class="frase">“La evaluación cualitativa permite valorar cómo piensa, argumenta y mejora el estudiante.”</div>
+</section>
+
+<section id="reto" class="pagina">
+  <div class="head"><div class="num"></div><h2>9. Reto del tutor virtual</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1600195077077-7c815f540a3d?auto=format&fit=crop&w=1600&q=80" alt="Estudiante investigando">
+  <p><b>Instrucción:</b> Lee el siguiente caso y propón una estrategia completa de asesoría investigativa virtual.</p>
+  <p><b>Caso:</b> María es estudiante de posgrado y debe elaborar su proyecto de investigación. Tiene dificultades para formular el problema, seleccionar antecedentes confiables y organizar su marco teórico. Además, utiliza herramientas de IA, pero no siempre verifica la información ni cita correctamente las fuentes.</p>
+  <h3>Preguntas para resolver</h3>
+  <ol>
+    <li>¿Qué técnica didáctica virtual aplicarías para ayudarla?</li>
+    <li>¿Qué herramienta de IA recomendarías y con qué finalidad?</li>
+    <li>¿Qué medio didáctico digital usarías para explicar el proceso?</li>
+    <li>¿Qué instrumento de evaluación cuantitativa aplicarías?</li>
+    <li>¿Qué instrumento de evaluación cualitativa usarías?</li>
+    <li>¿Cómo brindarías retroalimentación formativa?</li>
+    <li>¿Qué recomendación ética le darías sobre el uso de IA?</li>
+  </ol>
+  <div class="botones">
+    <button class="btn" onclick="mostrarRespuesta()">Mostrar respuesta modelo</button>
+    <button class="btn light" onclick="ocultarRespuesta()">Ocultar respuesta</button>
+  </div>
+  <div id="respuestaModelo" class="respuesta">
+    <h3>Respuesta modelo</h3>
+    <p>Se puede aplicar el estudio de casos y el aprendizaje basado en problemas para que María analice ejemplos de buenos planteamientos de investigación. Se recomienda usar Google Scholar, Elicit o Perplexity para buscar antecedentes, y ChatGPT solo como apoyo para organizar ideas, siempre verificando la información. Como medio didáctico, se puede usar una infografía interactiva sobre la estructura del problema de investigación. Para evaluar, se puede aplicar una lista de cotejo del planteamiento del problema y una rúbrica digital para valorar el marco teórico. La retroalimentación debe darse mediante comentarios en Google Docs, señalando fortalezas, aspectos por mejorar y próximos pasos. Finalmente, se debe orientar a María para usar IA con ética, sin copiar, sin inventar citas y contrastando toda información con fuentes académicas.</p>
+  </div>
+</section>
+
+<section id="gamificacion" class="pagina">
+  <div class="head"><div class="num"></div><h2>10. Misión: Tutor investigador virtual</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=80" alt="Gamificación académica">
+  <p>La exposición se desarrollará como una experiencia gamificada. El público participará resolviendo preguntas, retos y casos relacionados con la asesoría de investigación científica online.</p>
+  <p><b>Narrativa:</b> “Un grupo de tutores virtuales inicia una misión: acompañar a estudiantes investigadores en un entorno digital. Para lograrlo, deberán superar retos sobre e-learning, técnicas didácticas, IA, retroalimentación y evaluación digital.”</p>
+  <div class="grid">
+    <div class="card"><h3>1. Quiz inicial</h3><p>Usar Kahoot, Mentimeter o Quizizz.</p></div>
+    <div class="card morado"><h3>2. Sistema de puntos</h3><p>El público gana puntos por participar.</p></div>
+    <div class="card verde"><h3>3. Misiones o retos</h3><p>Los participantes resuelven casos breves.</p></div>
+    <div class="card amarillo"><h3>4. Insignias</h3><p>Se otorgan reconocimientos simbólicos.</p></div>
+    <div class="card"><h3>5. Ranking final</h3><p>Se muestra el puntaje de los participantes.</p></div>
+    <div class="card morado"><h3>6. Certificado simbólico</h3><p>Se reconoce al público como “exploradores de la investigación virtual”.</p></div>
+  </div>
+  <h3>Tabla de puntos</h3>
+  <table>
+    <tr><th>Acción del público</th><th>Puntaje</th></tr>
+    <tr><td>Responde una pregunta</td><td>1 punto</td></tr>
+    <tr><td>Da un ejemplo correcto</td><td>2 puntos</td></tr>
+    <tr><td>Propone una herramienta digital</td><td>3 puntos</td></tr>
+    <tr><td>Resuelve parte del caso</td><td>4 puntos</td></tr>
+    <tr><td>Propone una estrategia completa</td><td>5 puntos</td></tr>
+  </table>
+  <h3>Insignias</h3>
+  <div class="insignias">
+    <div class="insignia">Explorador digital</div>
+    <div class="insignia">Tutor metodológico</div>
+    <div class="insignia">Experto IA responsable</div>
+    <div class="insignia">Maestro de la retroalimentación</div>
+    <div class="insignia">Evaluador virtual</div>
+  </div>
+  <h3>Recursos para la gamificación</h3>
+  <div class="qr-grid">
+    <div class="qr"><h3>Mentimeter</h3><p>Participa en preguntas interactivas en tiempo real.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://www.mentimeter.com/" alt="QR Mentimeter"><a href="https://www.mentimeter.com/" target="_blank">Abrir enlace</a></div>
+    <div class="qr"><h3>Kahoot</h3><p>Responde el quiz gamificado de la exposición.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://kahoot.com/" alt="QR Kahoot"><a href="https://kahoot.com/" target="_blank">Abrir enlace</a></div>
+  </div>
+</section>
+
+<section id="cierre" class="pagina">
+  <div class="head"><div class="num"></div><h2>11. Cierre del viaje</h2></div>
+  <img class="img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="Cierre académico">
+  <h3>Conclusiones</h3>
+  <p>La enseñanza de la investigación científica online requiere integrar estrategias didácticas, medios digitales, herramientas de IA, retroalimentación formativa y evaluación pertinente. El tutor investigador virtual debe orientar el proceso con claridad, ética y sentido pedagógico.</p>
+  <p>El uso de herramientas digitales permite mejorar la comunicación, organizar los avances, facilitar la búsqueda de información y fortalecer la autonomía del estudiante. Sin embargo, la tecnología debe estar al servicio del aprendizaje, no reemplazar el pensamiento crítico.</p>
+  <p>La evaluación cuantitativa y cualitativa digital permite valorar tanto los conocimientos como los procesos, productos y desempeños de los estudiantes. Por ello, el tutor debe usar cuestionarios, listas de cotejo, rúbricas, foros y portafolios de manera articulada.</p>
+  <div class="frase">“El tutor investigador virtual no solo enseña a usar herramientas: enseña a pensar, investigar, evaluar y actuar con ética en la sociedad digital.”</div>
+  <h3>Cierre reflexivo</h3>
+
+<div class="card verde">
+  <h3>Escribe tu reflexión final</h3>
+
+  <label><b>Nombres y apellidos:</b></label>
+  <input id="nombreReflexion" type="text" placeholder="Escribe tus nombres y apellidos"
+  style="width:100%;padding:12px;border-radius:12px;border:1px solid #cad7ff;margin:8px 0 15px;">
+
+  <label><b>Respuesta o reflexión:</b></label>
+  <textarea id="textoReflexion" placeholder="Escribe tu reflexión sobre el tutor investigador virtual..."
+  style="width:100%;height:120px;padding:12px;border-radius:12px;border:1px solid #cad7ff;margin:8px 0 15px;resize:none;"></textarea>
+
+  <button class="btn" onclick="guardarReflexion()">Guardar reflexión</button>
+</div>
+
+<h3>Reflexiones guardadas</h3>
+<div id="listaReflexiones" class="grid"></div>
+
+<h3>Comparte tu reflexión en Padlet</h3>
+<div class="qr-grid">
+  <div class="qr"><h3>Padlet</h3><p>Comparte tu reflexión final sobre el tutor investigador virtual.</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://padlet.com/" alt="QR Padlet"><a href="https://padlet.com/" target="_blank">Abrir enlace</a></div>
+</div>
+</section>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<footer>
+  Cartilla interactiva profesional: “El viaje del tutor investigador virtual”
+</footer>
+
+<script>
+  const sections = document.querySelectorAll(".pagina");
+  const navLinks = document.querySelectorAll("nav a");
+  const topBtn = document.getElementById("topBtn");
+  const progressBar = document.getElementById("progressBar");
+
+  function mostrarRespuesta(){
+    document.getElementById("respuestaModelo").style.display="block";
+  }
+
+  function ocultarRespuesta(){
+    document.getElementById("respuestaModelo").style.display="none";
+  }
+
+  function toggleDark(){
+    document.body.classList.toggle("dark");
+  }
+
+  function toggleAcc(btn){
+    btn.parentElement.classList.toggle("open");
+  }
+
+  function scrollToTop(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function animateStats(){
+    document.querySelectorAll(".counter").forEach(counter=>{
+      if(counter.dataset.done) return;
+      const rect = counter.getBoundingClientRect();
+      if(rect.top < window.innerHeight){
+        counter.dataset.done = "true";
+        const target = Number(counter.dataset.target);
+        let current = 0;
+        const timer = setInterval(()=>{
+          current += Math.ceil(target/45);
+          if(current >= target){
+            current = target;
+            clearInterval(timer);
+          }
+          counter.textContent = current + "%";
+        },30);
+      }
+    });
+
+    document.querySelectorAll(".fill").forEach(fill=>{
+      const rect = fill.getBoundingClientRect();
+      if(rect.top < window.innerHeight){
+        fill.style.width = fill.dataset.width + "%";
+      }
+    });
+  }
+
+  function onScroll(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = percent + "%";
+    topBtn.style.display = scrollTop > 400 ? "block" : "none";
+
+    sections.forEach(sec=>{
+      const rect = sec.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 120){
+        sec.classList.add("show");
+      }
+    });
+
+    let current = "";
+    document.querySelectorAll("section[id], header[id]").forEach(sec=>{
+      if(sec.getBoundingClientRect().top <= 140){
+        current = sec.id;
+      }
+    });
+
+    navLinks.forEach(link=>{
+      link.classList.remove("active");
+      if(link.getAttribute("href") === "#" + current){
+        link.classList.add("active");
+      }
+    });
+
+    animateStats();
+  }
+
+  window.addEventListener("scroll", onScroll);
+  window.addEventListener("load", onScroll);
+
+  const searchInput = document.getElementById("searchInput");
+
+  function removeMarks(){
+    document.querySelectorAll("mark").forEach(mark=>{
+      const parent = mark.parentNode;
+      parent.replaceChild(document.createTextNode(mark.textContent), mark);
+      parent.normalize();
+    });
+  }
+
+  function clearSearch(){
+    searchInput.value = "";
+    removeMarks();
+    document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("hidden-search"));
+  }
+
+  function escapeRegExp(text){
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  searchInput.addEventListener("input", function(){
+    removeMarks();
+    const value = this.value.trim().toLowerCase();
+    const pages = document.querySelectorAll(".pagina");
+
+    if(value.length < 2){
+      pages.forEach(p=>p.classList.remove("hidden-search"));
+      return;
+    }
+
+    pages.forEach(page=>{
+      const text = page.innerText.toLowerCase();
+      if(text.includes(value)){
+        page.classList.remove("hidden-search");
+        const elements = page.querySelectorAll("p, li, h2, h3, td, th");
+        elements.forEach(el=>{
+          if(el.children.length > 0) return;
+          const regex = new RegExp("(" + escapeRegExp(value) + ")", "gi");
+          el.innerHTML = el.textContent.replace(regex, "<mark>$1</mark>");
+        });
+      }else{
+        page.classList.add("hidden-search");
+      }
+    });
+  });
+  function guardarReflexion(){
+    const nombre = document.getElementById("nombreReflexion").value.trim();
+    const texto = document.getElementById("textoReflexion").value.trim();
+
+    if(nombre === "" || texto === ""){
+      alert("Completa tu nombre y tu reflexión.");
+      return;
+    }
+
+    const reflexiones = JSON.parse(localStorage.getItem("reflexionesTutorVirtual")) || [];
+
+    reflexiones.push({
+      nombre: nombre,
+      texto: texto,
+      fecha: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("reflexionesTutorVirtual", JSON.stringify(reflexiones));
+
+    document.getElementById("nombreReflexion").value = "";
+    document.getElementById("textoReflexion").value = "";
+
+    mostrarReflexiones();
+  }
+
+  function mostrarReflexiones(){
+    const contenedor = document.getElementById("listaReflexiones");
+    if(!contenedor) return;
+
+    const reflexiones = JSON.parse(localStorage.getItem("reflexionesTutorVirtual")) || [];
+    contenedor.innerHTML = "";
+
+    reflexiones.forEach((item, index) => {
+      contenedor.innerHTML += `
+        <div class="card">
+          <h3>${item.nombre}</h3>
+          <p>${item.texto}</p>
+          <small><b>Fecha:</b> ${item.fecha}</small><br><br>
+          <button class="btn light" onclick="eliminarReflexion(${index})">Eliminar</button>
+        </div>
+      `;
+    });
+  }
+
+  function eliminarReflexion(index){
+    const reflexiones = JSON.parse(localStorage.getItem("reflexionesTutorVirtual")) || [];
+    reflexiones.splice(index, 1);
+    localStorage.setItem("reflexionesTutorVirtual", JSON.stringify(reflexiones));
+    mostrarReflexiones();
+  }
+
+  document.addEventListener("DOMContentLoaded", mostrarReflexiones);
+
+</script>
+
+</body>
+</html>
